@@ -1,24 +1,13 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
 import { Play } from "lucide-react"
 
 // Easy-to-update references
 const VIDEO_ID = "PAWecSMbzCY"
 const VIDEO_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}`
-const THUMBNAIL_URL = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg` // YouTube's own thumbnail for this video
-const THUMBNAIL_FALLBACK = "/unyap/unyap-video-frame.png" // frame from the video, used only if the YouTube thumbnail fails to load
+const THUMBNAIL_SRC = "/unyap/unyap-video-frame.png" // frame from the application video
 const LOGO_SRC = "/unyap/unyap-logo.png" // official UNYAP logo (unmodified)
 
 export default function UnyapVideoCard() {
-  const [thumb, setThumb] = useState(THUMBNAIL_URL)
-  const imgRef = useRef<HTMLImageElement>(null)
-
-  // If the image failed before React hydrated, onError never fires, so check once on mount.
-  useEffect(() => {
-    const img = imgRef.current
-    if (img && img.complete && img.naturalWidth === 0) setThumb(THUMBNAIL_FALLBACK)
-  }, [])
-
   return (
     <a
       href={VIDEO_URL}
@@ -30,11 +19,9 @@ export default function UnyapVideoCard() {
       <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-ink shadow-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          ref={imgRef}
-          src={thumb}
+          src={THUMBNAIL_SRC}
           alt="Thumbnail of my UNYAP application video"
           loading="lazy"
-          onError={() => thumb !== THUMBNAIL_FALLBACK && setThumb(THUMBNAIL_FALLBACK)}
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-200" />
