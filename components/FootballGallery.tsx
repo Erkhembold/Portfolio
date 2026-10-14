@@ -1,6 +1,3 @@
-"use client"
-import { motion } from "framer-motion"
-
 type Photo = { src: string; top: string; bottom: string }
 
 const photos: Photo[] = [
@@ -23,36 +20,34 @@ const photos: Photo[] = [
 
 export default function FootballGallery() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-      {photos.map((photo, i) => (
-        <motion.a
-          key={photo.src}
-          href={photo.src}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block aspect-[4/5] overflow-hidden"
-          initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          viewport={{ once: true, margin: "-10%" }}
-          transition={{ duration: 0.9, ease: [0.25, 1, 0.5, 1], delay: (i % 3) * 0.08 }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={photo.src}
-            alt={`${photo.top} ${photo.bottom}`}
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
+    <section className="px-6 md:px-12 py-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {photos.map((photo) => (
+          <a
+            key={photo.src}
+            href={photo.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block aspect-[4/5] overflow-hidden rounded-lg border border-border bg-neutral-100"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photo.src}
+              alt={`${photo.top} ${photo.bottom}`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
 
-          <span className="absolute top-4 left-4 text-white text-xs font-bold uppercase tracking-widest opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-            {photo.top}
-          </span>
-          <span className="absolute bottom-4 right-4 text-white text-xs font-bold uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-            {photo.bottom}
-          </span>
-        </motion.a>
-      ))}
-    </div>
+            <span className="absolute top-4 left-4 text-white text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {photo.top}
+            </span>
+            <span className="absolute bottom-4 right-4 text-white text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {photo.bottom}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
   )
 }

@@ -7,6 +7,7 @@ import {
   SiFacebook,
   SiInstagram,
 } from "react-icons/si"
+import { FaLinkedin } from "react-icons/fa"
 import type { IconType } from "react-icons"
 
 type SocialLink = {
@@ -60,6 +61,13 @@ const links: SocialLink[] = [
     accent: "#0055A5",
     Icon: SiInstagram,
   },
+  {
+    href: "https://www.linkedin.com/in/erkhembold-narankhuu-7b227a435/",
+    label: "LinkedIn",
+    subtitle: "Professional Profile",
+    accent: "#0A66C2",
+    Icon: FaLinkedin,
+  },
 ]
 
 export default function SocialsDock() {
@@ -79,7 +87,7 @@ export default function SocialsDock() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex-1 min-w-[220px] basis-[calc(50%-0.5rem)] md:basis-[calc(33.333%-0.75rem)] flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-white/10"
+                className="group relative flex-1 lg:grow-0 min-w-[220px] basis-[calc(50%-0.5rem)] md:basis-[calc(33.333%-0.75rem)] flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-white/10"
                 style={{ ["--accent" as string]: accent }}
               >
                 <span

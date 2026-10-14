@@ -1,5 +1,10 @@
 import Footer from "@/components/Footer"
 import RevealText from "@/components/RevealText"
+import UnyapVideoCard from "@/components/UnyapVideoCard"
+
+// Personal reflection on the UNYAP application and interview process.
+// TODO: replace null with the final text; it is not rendered while null.
+const unyapReflection: string | null = null
 
 export default function EducationPage() {
   return (
@@ -46,6 +51,25 @@ export default function EducationPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="pt-8 border-t border-border">
+            <div className="w-8 h-1 bg-accent rounded-full mb-4" />
+            <RevealText as="h2" className="text-2xl font-bold mb-2">United Nations Youth Advisory Panel (UNYAP) — Selected Member</RevealText>
+            <p className="text-sm italic text-muted mb-4">2026 – Present</p>
+            <p className="text-muted leading-relaxed mb-4">
+              Selected as one of 25 members of the United Nations Youth Advisory Panel (UNYAP) Mongolia following a competitive multi-stage application process including written essays, an interview round, and a project proposal presentation. UNYAP is a voluntary youth advisory body operating under the UN system in Mongolia, dedicated to representing youth voices in policy planning, SDG implementation, and program evaluation across UN agencies, civil society, and government institutions.
+            </p>
+            <p className="text-muted leading-relaxed mb-6">
+              Throughout the application process, proposed two original youth-focused initiatives: a drone and satellite-based environmental monitoring network utilizing NDVI analysis to track vegetation health and mining rehabilitation across Mongolia, and a football-based physical development program designed for children with Down syndrome in collaboration with a kinetic movement specialist. Both proposals were developed around SDG 13 (Climate Action), SDG 4 (Quality Education), SDG 10 (Reduced Inequalities), and SDG 17 (Partnerships for the Goals).
+            </p>
+            <UnyapVideoCard />
+            {unyapReflection && (
+              <div className="mt-6">
+                <h3 className="text-xl font-semibold mb-2">Reflection</h3>
+                <p className="text-muted leading-relaxed">{unyapReflection}</p>
+              </div>
+            )}
           </div>
 
           <div className="pt-8 border-t border-border">
