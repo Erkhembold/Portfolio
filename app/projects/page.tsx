@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer"
 import RevealText from "@/components/RevealText"
 import ProjectCarousel from "@/components/ProjectCarousel"
+import FeaturedProjects from "@/components/FeaturedProjects"
 
 export default function ProjectsPage() {
   return (
@@ -12,6 +13,8 @@ export default function ProjectsPage() {
         <RevealText as="h1" className="text-[clamp(3rem,11vw,8rem)] font-black leading-none tracking-tight text-ink">Projects</RevealText>
         <RevealText as="p" className="mt-5 text-lg text-muted max-w-2xl" delay={0.1}>Initiatives, clubs, and community work I am involved in.</RevealText>
       </div>
+
+      <FeaturedProjects />
 
       <ProjectCarousel />
 
