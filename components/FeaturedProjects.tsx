@@ -88,6 +88,16 @@ export default function FeaturedProjects() {
           <Badges items={["2026", "Free", "Bilingual"]} />
           <RevealText as="h2" className="text-2xl md:text-3xl font-bold">ScholarCompass Mongolia</RevealText>
           <p className="max-w-3xl text-muted leading-relaxed">A free bilingual educational platform that gives Mongolian students English and international exam preparation (IELTS and SAT), scholarship listings, and competition resources in one place.</p>
+          <div className="flex flex-wrap gap-6">
+            <a href="https://scholar-compass-youth-opportunities.vercel.app" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:opacity-70 transition-opacity">Visit ScholarCompass</a>
+            <a href="https://www.instagram.com/scholarcompass_mongolia" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:opacity-70 transition-opacity">Instagram: @scholarcompass_mongolia</a>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 items-start pt-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/scholarcompass/platform.webp" width={1277} height={865} loading="lazy" alt="ScholarCompass home page with the Winter 2026 100-Word Pitch Competition countdown" className={frame} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/scholarcompass/instagram.webp" width={1408} height={715} loading="lazy" alt="ScholarCompass Mongolia Instagram profile and recent posts" className={frame} />
+          </div>
         </article>
 
         <article className="space-y-4 border-t border-border pt-12">
@@ -97,6 +107,18 @@ export default function FeaturedProjects() {
             <li><strong className="text-ink">UNCCD COP17 (August 2026, Ulaanbaatar):</strong> Volunteer interpreter and narrator, explaining the Selbe 20-Minute City project to international guests.</li>
             <li><strong className="text-ink">Mining Week 2025:</strong> Volunteer multilingual translator, supporting the Ministry of Industry in communicating with foreign delegates and guests.</li>
           </ul>
+          <div className="grid gap-4 md:grid-cols-2 items-start pt-2">
+            <figure className="space-y-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/projects/translation/cop17.webp" width={1600} height={1200} loading="lazy" alt="Erkhembold beside the UNCCD COP17 Ulaanbaatar 2026 sign" className={frame} />
+              <figcaption className="text-sm text-muted">UNCCD COP17, Ulaanbaatar, 2026</figcaption>
+            </figure>
+            <figure className="space-y-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/projects/translation/minepro-2025.webp" width={1600} height={1200} loading="lazy" alt="Erkhembold in a volunteer vest at the MinePro 2025 expo" className={frame} />
+              <figcaption className="text-sm text-muted">MinePro Expo and Convention, 2025</figcaption>
+            </figure>
+          </div>
           <Badges items={["Translation", "Environment", "Diplomacy", "Multilingual"]} />
         </article>
       </div>
